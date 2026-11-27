@@ -2,6 +2,9 @@
 #include "stack.h"
 using namespace std;
 
+
 void test() {
-	cout << "test!";
+
+	cout << "Hello world";
+
 }
