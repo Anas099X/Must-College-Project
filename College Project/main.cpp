@@ -54,13 +54,8 @@ class System {
 
 
 int main() {
-
-    Application application1 = {100, 1, "egypt", "F3", "under review"};
-
-    System().status_change(&application1, "verified");
-
-    cout << application1.status;
-
-
+	cout << "Hello World!" << endl;
+	return 0;
 }
+
 
