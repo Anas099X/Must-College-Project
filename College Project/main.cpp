@@ -54,7 +54,7 @@ class System {
 
 
 int main() {
-	cout << "Hello World!" << endl;
+	cout << "Hello World! 100" << endl;
 	return 0;
 }
 
