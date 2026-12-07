@@ -16,7 +16,7 @@ struct Application {
     int passport_number;
     string destination;
     string visa_type;   
-    string status;        
+    string status = "unverified";
 };
 
 
@@ -31,37 +31,109 @@ class System {
     }
 
 
-    Applicant create_applicant(bool UI,int passport_number = 0, string name = "", int age = 0, string nationality = "") {
+    void create_applicant(Applicant* applicant, bool UI = true) {
 
         //UI
-        if(UI){
-        cout << "Enter Passport Number: ";
-        cin >> passport_number;
+        if (UI) {
+            while (true){
+            try {
 
-        cout << "Enter Name: ";
-        cin >> name;
+                cout << "Write X to return to Main Menu"<<endl;
 
-        cout << "Enter Age: ";
-        cin >> age;
+                cout << "Enter Passport Number: ";
+                cin >> applicant->passport_number;
 
-        cout << "Enter Nationality: ";
-        cin >> nationality;
+                if (cin.fail()) {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "\x1B[2J\x1B[H";
+                    return;
+                }
+
+                cout << "\x1B[2J\x1B[H";
+                cout << "Enter Name: ";
+                cin >> applicant->name;
+
+                cout << "Enter Age: ";
+                cin >> applicant->age;
+                if (applicant->age < 18)
+                { cout << "\x1B[2J\x1B[H"; 
+                throw "<< User need to be can't be under 18 >>\n"; }
+
+
+                cout << "Enter Nationality: ";
+                cin >> applicant->nationality;
+
+
+                if (cin.fail())
+                { 
+                    throw "<< Wrong Inputs please try again >>\n";
+                }
+
+
+                cout << "\nCreated Successfully!\n\n";
+                break;
+            }
+            catch (const char* error) {
+                cin.clear(); //resets input
+                cin.ignore(1000, '\n'); //clears input
+                cout << "\x1B[2J\x1B[H";
+                cout << "\nError: " << error << endl;
+            }
+            }
         }
 
    
-
-        Applicant new_applicant = {passport_number, name, age, nationality};
-
-        return new_applicant;
     }
 
-    Application create_application(int id, int passport_number, string destination, string visa_type, string status) {
+    void create_application(Application *application, bool UI = true) {
 
-        id = rand() % 10000;
+        
+        application->id = rand() % 10000;
 
-        Application new_application = { id, passport_number, destination, visa_type, status };
+        //UI
+        if (UI) {
+            while (true) {
+                try {
+                    cout << "Write X to return to Main Menu" << endl;
 
-        return new_application;
+                    cout << "Enter Passport Number: ";
+                    cin >> application->passport_number;
+
+                    if (cin.fail()) {
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                        cout << "\x1B[2J\x1B[H";
+                        return;
+                    }
+
+
+                    cout << "\x1B[2J\x1B[H";
+                    cout << "Enter Destination: ";
+                    cin >> application->destination;
+
+                    cout << "Enter Visa Type: ";
+                    cin >> application->visa_type;
+
+
+                    if (cin.fail())
+                    {
+                        throw "<< Wrong input please try again >>";
+                    }
+
+
+                    cout << "\nCreated Successfully!\n\n";
+                    break;
+                }
+                catch (const char* error) {
+                    cin.clear(); //resets input
+                    cin.ignore(1000, '\n'); //clears input
+                    cout << "\x1B[2J\x1B[H";
+                    cout << "\nError: " << error << endl;
+                }
+            }
+        }
+
     }
 
 };
@@ -76,9 +148,11 @@ int main() {
     string console_num;
     System system;
 
+  while (true) {
+  
     cout << "<==== Main Menu =====>\n\n"
-         << "<1> Create Application\n"
-         << "<2> Create Applicant\n"
+         << "<1> Create Applicant\n"
+         << "<2> Create Application\n"
         << "<3> Applications Status\n"
         << "<4> Applications Under Review\n"
         << "<5> Applicants Records\n"
@@ -87,16 +161,21 @@ int main() {
 
     cin >> console_num;
     
-    if (console_num == "2") {
-        Applicant new_applicant = system.create_applicant(true);
+    if (console_num == "1") {
+        Applicant new_applicant;
+        system.create_applicant(&new_applicant);
 
+    }
+    else if (console_num == "2") {
+        Application new_application;
+        system.create_application(&new_application);
     }
     else {
         cout << "\x1B[2J\x1B[H"; //console clear
         cout << "<< Wrong input please try again >>\n" << endl;
-        main();
+        //main();
     }
-
+    }
 	return 0;
 }
 
