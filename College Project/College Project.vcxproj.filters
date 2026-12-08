@@ -33,6 +33,9 @@
     <ClCompile Include="binarytree.cpp">
       <Filter>Source Files\librares</Filter>
     </ClCompile>
+    <ClCompile Include="binary tree.cpp">
+      <Filter>Source Files\librares</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stack.h">
