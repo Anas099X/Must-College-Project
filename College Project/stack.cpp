@@ -1,10 +1,22 @@
 #include <iostream>
+#include "main.h"
 using namespace std;
-int stack [100], n= 100 , top = -1;
 
+
+const int MAX_SIZE = 100;
+
+
+class Stack{
+
+    int top = -1;
+    Application stack[MAX_SIZE];
+
+
+
+public:
 //push fun
-void push (int value){
-    if ( top >= n-1){
+void push (Application value){
+    if (isFull()){
     cout <<" Stack overflow"<<endl;}
 
 else {
@@ -16,25 +28,25 @@ else {
 //pop fun
 
 void pop() {
-    if (top <=-1 )
-    cout << "Stack Uderflow" << endl;
+    if (isEmpty())
+    cout << "Stack Underflow" << endl;
     else {
-        cout <<"the popped element is "<< stack[top]<<endl;
-        top--
+        cout <<"the popped element is "<< stack[top].id<<endl;
+        top--;
     }
 }
 
 //top fun
-int top(){
+int get_top(){
     if (top == -1){
-        cout << "Stack is empaty!" << endl;
+        cout << "Stack is empty!" << endl;
         return -1;
     }
 }
 
 //isEmpaty
 bool isEmpty(){
-    if(too == -1)
+    if(top == -1)
     return true;
     else
     return false;
@@ -42,7 +54,7 @@ bool isEmpty(){
 
 //isFull
 bool isFull(){
-    return ( top == n-1);
+    return ( top == MAX_SIZE-1);
 }
 
 //size function
@@ -52,17 +64,18 @@ int size(){
 
 //display fun
 void display(){
-    if(isEmpaty()){
+    if(isEmpty()){
         cout << " Stack is empty " << endl;
     }
     else {
         cout << "Stack elements (top to bottom):" << endl;
         for (int i = top; i >= 0; i--){
-            cout << stack[i] << endl;
+            cout << stack[i].id << endl;
         }
 
     }
 }
-int main (){
 
-}
+
+};
+

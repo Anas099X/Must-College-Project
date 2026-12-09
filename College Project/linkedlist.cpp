@@ -1,8 +1,9 @@
 #include "linkedlist.h"
+#include "main.h"
 #include <iostream>
 using namespace std;
 struct ListNode {
-    int data;
+    Applicant data;
     ListNode* next;
 };
 
@@ -14,14 +15,14 @@ public:
         head = NULL;
     }
 
-    void insertAtBegining(int value) {
+    void insertAtBegining(Applicant value) {
         ListNode* newNode = new ListNode;
-        newNode->data = value;
+        newNode->data= value;
         newNode->next = head;
         head = newNode;
     }
 
-    void insertAtEnd(int value) {
+    void insertAtEnd(Applicant value) {
         ListNode* newNode = new ListNode;
         newNode->data = value;
         newNode->next = NULL;
@@ -38,13 +39,13 @@ public:
         temp->next = newNode;
     }
 
-    void deleteValue(int value) {
+    void deleteValue(Applicant value) {
         if (head == NULL) {
             cout << "List is empty" << endl;
             return;
         }
 
-        if (head->data == value) {
+        if (head->data.passport_number == value.passport_number) {
             ListNode* toDelete = head;
             head = head->next;
             delete toDelete;
@@ -52,7 +53,7 @@ public:
         }
 
         ListNode* temp = head;
-        while (temp->next != NULL && temp->next->data != value) {
+        while (temp->next != NULL && temp->next->data.passport_number != value.passport_number) {
             temp = temp->next;
         }
 
@@ -69,21 +70,34 @@ public:
     bool search(int value) {
         ListNode* temp = head;
         while (temp != NULL) {
-            if (temp->data == value) {
+            cout << temp->data.passport_number;
+            if (temp->data.passport_number == value) {
+                cout << "\n User Found. Here are Details:\n\n";
+                cout << "> Name: " << temp->data.name << endl;
+                cout << "> Passport: " << temp->data.passport_number << endl;
+                cout << "> Nationality: " << temp->data.nationality << endl;
+                cout << " > Age: " << temp->data.age << endl;
                 return true;
             }
             temp = temp->next;
         }
+        cout << "\n User Not Found.\n";
         return false;
     }
 
     void display() {
         ListNode* temp = head;
+        cout << "\n Here are all Applicants Records: \n\n";
         while (temp != NULL) {
-            cout << temp->data << " -> ";
+            cout << "====================================\n";
+            cout << "> Name: " << temp->data.name << endl;
+            cout << "> Passport: " << temp->data.passport_number << endl;
+            cout << "> Nationality: " << temp->data.nationality << endl;
+            cout << " > Age: " << temp->data.age << endl;
+            cout << "====================================\n";
+            cout << "\n";
             temp = temp->next;
         }
-        cout << "NULL" << endl;
     }
 
     int size() {

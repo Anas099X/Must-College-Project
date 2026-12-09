@@ -1,23 +1,12 @@
 #include <iostream>
-#include "stack.h"
+#include "main.h"
+#include "stack.cpp"
+#include "linkedlist.cpp"
+#include "binarytree.cpp"
 using namespace std;
 
 
 
-struct Applicant {
-    int passport_number;
-    string name;
-    int age;
-    string nationality;
-};
-
-struct Application {
-    int id;
-    int passport_number;
-    string destination;
-    string visa_type;   
-    string status = "unverified";
-};
 
 
 class System {
@@ -56,9 +45,9 @@ class System {
 
                 cout << "Enter Age: ";
                 cin >> applicant->age;
-                if (applicant->age < 18)
+                if (applicant->age < 0)
                 { cout << "\x1B[2J\x1B[H"; 
-                throw "<< User need to be can't be under 18 >>\n"; }
+                throw "<< User can't be under 1 >>\n"; }
 
 
                 cout << "Enter Nationality: ";
@@ -89,7 +78,7 @@ class System {
     void create_application(Application *application, bool UI = true) {
 
         
-        application->id = rand() % 10000;
+        application->id = rand() % 99999 + 999999;
 
         //UI
         if (UI) {
@@ -140,35 +129,112 @@ class System {
 
 
 
-
-
 int main() {
 
+    // Array to store Applications & stack to get recent changes
+    Application applications_store[100];
+    int item_count = 0;
+    Stack application_stack;
 
+    //for menu control
     string console_num;
+    
+    //linked list to store applicants
+    LinkedList applicants_linkedlist;
+
+    //Binary Tree for BST
+    BinaryTree applications_binarytree;
+
+    //System initialize
     System system;
 
   while (true) {
   
     cout << "<==== Main Menu =====>\n\n"
+        << "<< Applicants >>\n\n"
          << "<1> Create Applicant\n"
-         << "<2> Create Application\n"
-        << "<3> Applications Status\n"
-        << "<4> Applications Under Review\n"
-        << "<5> Applicants Records\n"
-         << "<6> Applications lookup\n\n"
-        << "Write Input to continue [1 - 6]\n";
+        << "<2> Applicants Records\n"
+        << "<3> Applicant Lookup\n\n"
 
+        << "<< Applications >>\n\n"
+         << "<4> Create Application\n"
+        << "<5> Applications Status\n"
+        << "<6> Applications Under Review\n"
+         << "<7> Applications lookup\n\n"
+        << "Write Input to continue [1 - 10]: ";
+
+
+    //input for menu
     cin >> console_num;
     
     if (console_num == "1") {
         Applicant new_applicant;
         system.create_applicant(&new_applicant);
+        applicants_linkedlist.insertAtBegining(new_applicant);
 
     }
     else if (console_num == "2") {
+        cout << "\x1B[2J\x1B[H";
+        applicants_linkedlist.display();
+    }
+    else if (console_num == "3") {
+        int passport_search;
+        cout << "\nWrite passport of applicant: ";
+        try{
+        cin >> passport_search;
+        if (cin.fail()) {
+            throw "No letters allowed. please try again.";
+        }
+        cout << "\x1B[2J\x1B[H";
+        applicants_linkedlist.search(passport_search);
+        cout << "\n\n";
+        }
+        catch (const char* error) {
+
+            cin.clear(); //resets input
+            cin.ignore(1000, '\n'); //clears input
+            cout << "\x1B[2J\x1B[H";
+            cout << "\nError: " << error << endl;
+
+        }
+    }
+    else if (console_num == "4") {
         Application new_application;
         system.create_application(&new_application);
+        applications_store[item_count] = new_application;
+        item_count++;
+        application_stack.push(new_application);
+    }
+    else if(console_num == "6") {
+        application_stack.display();
+    }
+    else if (console_num == "7") {
+
+        int application_id;
+        cout << "\nWrite ID of Application: ";
+
+        try {
+        cin >> application_id;  //input for search
+        if (cin.fail()) {
+            throw "No letters allowed. please try again.";  //error check
+        }
+
+        Node* root  = applications_binarytree.Construct(applications_store, item_count);
+
+        cout << "\n<<search results>>";
+        cout << "\n====================================\n";
+        applications_binarytree.InOrderBST(root, application_id); //final search result from BST
+        cout << "\n====================================\n";
+        
+        }
+        catch (const char* error) {
+
+            cin.clear(); //resets input
+            cin.ignore(1000, '\n'); //clears input
+            cout << "\x1B[2J\x1B[H";
+            cout << "\nError: " << error << endl;
+
+        }
     }
     else {
         cout << "\x1B[2J\x1B[H"; //console clear

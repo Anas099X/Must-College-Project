@@ -1,14 +1,19 @@
 #include <iostream>
-#include "binarytree.h"
+#include "main.h"
 using namespace std;
+
 
 
 struct Node {
 
-	int data;
+	Application data;
 
 	Node *right, *left;
 };
+
+
+
+
 
 class BinaryTree {
 
@@ -16,12 +21,22 @@ class BinaryTree {
 
 public:
 
-	Node* getNode(int data);
 
 
-	Node* Sort(Node* root, int data) {
 
-		if (data == NULL) return NULL;
+	Node* getNode(Application data) {
+		
+		Node* new_Node = new Node();
+
+		new_Node->data = data;
+
+		new_Node->left = new_Node->right = nullptr;
+
+		return new_Node;
+	}
+
+
+	Node* Sort(Node* root, Application data) {
 
 		if (root == NULL) {
 			root = getNode(data);
@@ -30,7 +45,7 @@ public:
 		}
 
 
-		if (data <= root->data) {
+		if (data.id <= root->data.id) {
 
 			root->left = Sort(root->left, data);
 		}
@@ -43,9 +58,7 @@ public:
 
 	}
 
-	Node* Construct(auto arr[]) {
-
-		int arr_size = sizeof(arr) / sizeof(arr[0]);
+	Node* Construct(Application arr[], int arr_size) {
 
 		if (arr_size == 0) {
 			return NULL;
@@ -53,17 +66,40 @@ public:
 
 		Node* root = NULL;
         
-		for (int i = 0; i <= arr_size; i++) {
-			Sort(root, arr[i]);
+		for (int i = 0; i < arr_size; i++) {
+			if (arr[i].id == 0) continue;
+			root = Sort(root, arr[i]);
 		}
 
 		return root;
 	}
 
-	void InOrderTraversal(Node* root) {
+
+	bool InOrderBST(Node* root, int search) {
+
+		if (root == nullptr) return false;
+
+		if (root->data.id == search) {
+			cout << "\n Application Found. Here are Details:\n\n";
+			cout << "> Passport: " << root->data.passport_number << endl;
+			cout << "> Destination: " << root->data.destination << endl;
+			cout << " > Visa Type: " << root->data.visa_type << endl;
+			cout << " > Status: " << root->data.status << endl;
+			return true;
+		}
 
 		InOrderTraversal(root->left);
-		cout << root->data << endl;
+		InOrderTraversal(root->right);
+	}
+
+
+	void InOrderTraversal(Node* root) {
+
+		if (root == nullptr) return;
+
+
+		InOrderTraversal(root->left);
+		cout << root->data.id << endl;
 		InOrderTraversal(root->right);
 
 
@@ -71,16 +107,20 @@ public:
 
 	void PostOrderTraversal(Node* root) {
 
+		if (root == nullptr) return;
+
 		InOrderTraversal(root->left);
 		InOrderTraversal(root->right);
-		cout << root->data << endl;
+		cout << root->data.id << endl;
 
 
 	}
 
 	void PreOrderTraversal(Node* root) {
 
-		cout << root->data << endl;
+		if (root == nullptr) return;
+
+		cout << root->data.id << endl;
 		InOrderTraversal(root->left);
 		InOrderTraversal(root->right);
 
