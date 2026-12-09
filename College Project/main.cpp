@@ -1,6 +1,7 @@
 #include <iostream>
 #include "main.h"
 #include "stack.cpp"
+#include "queue.cpp"
 #include "linkedlist.cpp"
 #include "binarytree.cpp"
 using namespace std;
@@ -13,9 +14,10 @@ class System {
 
    public:
 
-    void status_change(Application* input, string status) {
+    void status_change(Application* application, string status) {
 
-        input->status = status;
+        application->status = status;
+
 
     }
 
@@ -134,10 +136,12 @@ int main() {
     // Array to store Applications & stack to get recent changes
     Application applications_store[100];
     int item_count = 0;
+
+    // Stack of Applications status
     Stack application_stack;
 
-    //for menu control
-    string console_num;
+    //Queue for Applications
+    Queue application_queue;
     
     //linked list to store applicants
     LinkedList applicants_linkedlist;
@@ -145,21 +149,25 @@ int main() {
     //Binary Tree for BST
     BinaryTree applications_binarytree;
 
+
     //System initialize
     System system;
+
+    //for menu control
+    string console_num;
 
   while (true) {
   
     cout << "<==== Main Menu =====>\n\n"
         << "<< Applicants >>\n\n"
          << "<1> Create Applicant\n"
-        << "<2> Applicants Records\n"
+        << "<2> Applicant Records\n"
         << "<3> Applicant Lookup\n\n"
 
         << "<< Applications >>\n\n"
          << "<4> Create Application\n"
-        << "<5> Applications Status\n"
-        << "<6> Applications Under Review\n"
+        << "<5> Application Records\n"
+        << "<6> Applications Status\n"
          << "<7> Applications lookup\n\n"
         << "Write Input to continue [1 - 10]: ";
 
@@ -201,12 +209,20 @@ int main() {
     else if (console_num == "4") {
         Application new_application;
         system.create_application(&new_application);
+
+        //store in local array
         applications_store[item_count] = new_application;
         item_count++;
-        application_stack.push(new_application);
+
+        //add to queue for reviews
+        application_queue.enqueueApp(new_application);
+        
     }
-    else if(console_num == "6") {
-        application_stack.display();
+    else if(console_num == "5") {
+
+        cout << "\x1B[2J\x1B[H";
+        application_queue.displayQueue();
+
     }
     else if (console_num == "7") {
 
@@ -221,7 +237,7 @@ int main() {
 
         Node* root  = applications_binarytree.Construct(applications_store, item_count);
 
-        cout << "\n<<search results>>";
+        cout << "\n<< search results >>";
         cout << "\n====================================\n";
         applications_binarytree.InOrderBST(root, application_id); //final search result from BST
         cout << "\n====================================\n";
