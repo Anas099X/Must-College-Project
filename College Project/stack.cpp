@@ -70,8 +70,8 @@ void display(){
     else {
         cout << "Recent Application Status Changes: " << endl;
         for (int i = top; i >= 0; i--){
-            cout << " Application ID: " << stack[i].id << endl;
-            cout << "Status: " << stack[i].status << endl;
+            cout << "> Application ID: " << stack[i].id << endl;
+            cout << "> Status: " << stack[i].status << endl;
             cout << "\n";
         }
 

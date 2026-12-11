@@ -12,10 +12,12 @@ struct Applicant {
 
 struct Application {
     int id;
-    string passport;
+    int applicant_id;
     string destination;
     string visa_type;
     string status = "under review";
 };
 
 const int ARR_MAX_SIZE = 100;
+
+

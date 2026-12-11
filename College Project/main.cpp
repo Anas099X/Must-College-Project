@@ -8,7 +8,21 @@ using namespace std;
 
 
 
+// Array to store Applications
+Application applications_store[ARR_MAX_SIZE];
+int app_count = 0;
 
+// Stack of Applications status
+Stack application_stack;
+
+//Queue for Applications
+Queue application_queue;
+
+//linked list to store applicants
+LinkedList applicants_linkedlist;
+
+//Binary Tree for BST
+BinaryTree applications_binarytree;
 
 
 
@@ -47,7 +61,7 @@ class System {
 
                 cout << "Enter Age: ";
                 cin >> applicant->age;
-                if (applicant->age < 0)
+                if (applicant->age < 1)
                 { cout << "\x1B[2J\x1B[H"; 
                 throw "<< Applicant can't be under 1 >>\n"; }
 
@@ -100,8 +114,12 @@ class System {
                 try {
                     cout << "Write any letter to return to Main Menu" << endl;
 
-                    cout << "Enter Passport Number: ";
-                    cin >> application->passport;
+                    cout << "Enter Applicant ID: ";
+                    cin >> application->applicant_id;
+
+                    if (applicants_linkedlist.GetItem(application->applicant_id) == nullptr) {
+                        throw "<< Applicant doesnt exist. please add them first >>";
+                    }
 
 
                     cout << "\x1B[2J\x1B[H";
@@ -136,7 +154,7 @@ class System {
     void update_application(Application* old_application, Application* updated_application) {
 
         old_application->destination = updated_application->destination;
-        old_application->passport = updated_application->passport;
+        old_application->applicant_id = updated_application->applicant_id;
         old_application->status = updated_application->status;
         old_application->visa_type = updated_application->visa_type;
 
@@ -148,8 +166,8 @@ class System {
 
 
 //Array search function
-Application* array_search(Application* array, int item_count, int id) {
-    for (int i = 0; i < item_count; i++) {
+Application* array_search(Application* array, int id) {
+    for (int i = 0; i < app_count; i++) {
         if (array[i].id == id)
             return &array[i];
     }
@@ -159,14 +177,14 @@ Application* array_search(Application* array, int item_count, int id) {
 
 //delete function
 
-bool array_delete(Application* array, int& item_count, int id) {
-    for (int i = 0; i < item_count; i++) {
+bool array_delete(Application* array, int id) {
+    for (int i = 0; i < app_count; i++) {
         if (array[i].id == id){
-            for (int j = i; j < item_count - 1; j++) {
+            for (int j = i; j < app_count - 1; j++) {
                 array[j] = array[j + 1];
             }
 
-         item_count--;
+         app_count--;
          return true;
         }
             
@@ -176,22 +194,6 @@ bool array_delete(Application* array, int& item_count, int id) {
 }
 
 int main() {
-
-    // Array to store Applications
-    Application applications_store[ARR_MAX_SIZE];
-    int item_count = 0;
-
-    // Stack of Applications status
-    Stack application_stack;
-
-    //Queue for Applications
-    Queue application_queue;
-    
-    //linked list to store applicants
-    LinkedList applicants_linkedlist;
-
-    //Binary Tree for BST
-    BinaryTree applications_binarytree;
 
 
     //System initialize
@@ -325,8 +327,8 @@ int main() {
                 system.create_application(&new_application);
 
                 //store in local array
-                applications_store[item_count] = new_application;
-                item_count++;
+                applications_store[app_count] = new_application;
+                app_count++;
 
                 //add to queue for reviews
                 application_queue.enqueueApp(new_application);
@@ -342,7 +344,7 @@ int main() {
                         throw "\nNo letters allowed. please try again.";  //error check
                     }
 
-                    Node* root = applications_binarytree.Construct(applications_store, item_count);
+                    Node* root = applications_binarytree.Construct(applications_store, app_count);
 
                     cout << "\n<< Application Details >>";
 
@@ -350,7 +352,7 @@ int main() {
                         throw "\nApplication Not Found\n";
                     }
 
-                    Application* old_application = array_search(applications_store,item_count,application_id);
+                    Application* old_application = array_search(applications_store,application_id);
                     Application updated_application;
 
                     if (system.create_application(&updated_application)) {
@@ -382,7 +384,7 @@ int main() {
                 }
 
 
-                Node* root = applications_binarytree.Construct(applications_store, item_count);
+                Node* root = applications_binarytree.Construct(applications_store, app_count);
 
                 cout << "\n<< Application Details >>";
 
@@ -405,7 +407,7 @@ int main() {
 
                     application_queue.DeleteItem(application_id);
 
-                    array_delete(applications_store, item_count, application_id);
+                    array_delete(applications_store, application_id);
 
                     cout << "\n\nDeleted Successfully!\n";
                 }
@@ -435,9 +437,9 @@ int main() {
                     cin >> application_id;  //input for search
 
 
-                    Application* fetched_app = array_search(applications_store, item_count, application_id);
+                    Application* fetched_app = array_search(applications_store, application_id);
 
-                    Node* root = applications_binarytree.Construct(applications_store, item_count);
+                    Node* root = applications_binarytree.Construct(applications_store, app_count);
                     cout << "\x1B[2J\x1B[H";
                     if (!applications_binarytree.InOrderBST(root, application_id)) {
                         throw "\nApplication Not Found\n";
@@ -498,7 +500,7 @@ int main() {
                         throw "\nNo letters allowed. please try again.";  //error check
                     }
 
-                    Node* root = applications_binarytree.Construct(applications_store, item_count);
+                    Node* root = applications_binarytree.Construct(applications_store, app_count);
 
                     cout << "\n<< search results >>";
                     cout << "\n====================================\n";

@@ -93,7 +93,7 @@ void displayQueue() {
     for (int i = qFront; i <= qRear; i++) {
         cout << "==============>> "<<i<<" <<=================\n";
         cout << " > App ID: " << visaQueue[i].id << endl;
-        cout << " > Passport: " << visaQueue[i].passport << endl;
+        cout << " > Applicant ID: " << visaQueue[i].applicant_id << endl;
         cout << " > Destination: " << visaQueue[i].destination << endl;
         cout << " > Visa Type: " << visaQueue[i].visa_type << endl;
         cout << " > Status: " << visaQueue[i].status << endl;

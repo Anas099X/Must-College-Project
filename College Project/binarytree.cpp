@@ -81,7 +81,8 @@ public:
 
 		if (root->data.id == search) {
 			cout << "\n Application Found. Here are Details:\n\n";
-			cout << " > Passport: " << root->data.passport << endl;
+			cout << " > Application ID: " << root->data.id << endl;
+			cout << " > Applicant ID: " << root->data.applicant_id << endl;
 			cout << " > Destination: " << root->data.destination << endl;
 			cout << " > Visa Type: " << root->data.visa_type << endl;
 			cout << " > Status: " << root->data.status << endl;
