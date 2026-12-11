@@ -27,6 +27,8 @@ class System {
 
     bool create_applicant(Applicant* applicant, bool UI = true) {
 
+        applicant->id = rand();
+
         //UI
         if (UI) {
             while (true){
@@ -35,23 +37,19 @@ class System {
                 cout << "\nWrite any letter to return to Main Menu"<<endl;
 
                 cout << "Enter Passport Number: ";
-                cin >> applicant->passport_number;  
+                cin >> applicant->passport;  
 
-                if (cin.fail())
-                {
-                    throw "<< Only Numbers are allowed >>\n";   //limitation found. cin.fail() cannot deal with floats nor int and string mixing
-                }
 
                 cout << "\x1B[2J\x1B[H";
                 cout << "Enter Name: ";
                 cin >> applicant->name;
 
 
-                cout << "\nEnter Age: ";
+                cout << "Enter Age: ";
                 cin >> applicant->age;
                 if (applicant->age < 0)
                 { cout << "\x1B[2J\x1B[H"; 
-                throw "<< User can't be under 1 >>\n"; }
+                throw "<< Applicant can't be under 1 >>\n"; }
 
 
                 cout << "Enter Nationality: ";
@@ -82,7 +80,10 @@ class System {
 
     void update_applicant(Applicant* old_applicant, Applicant* updated_applicant) {
 
-        *old_applicant = *updated_applicant;
+        old_applicant->age = updated_applicant->age;
+        old_applicant->name = updated_applicant->name;
+        old_applicant->nationality = updated_applicant->nationality;
+        old_applicant->passport = updated_applicant->passport;
 
 
     }
@@ -91,7 +92,7 @@ class System {
     bool create_application(Application *application, bool UI = true) {
 
         
-        application->id = rand() % 999999;
+        application->id = rand();
 
         //UI
         if (UI) {
@@ -100,14 +101,7 @@ class System {
                     cout << "Write any letter to return to Main Menu" << endl;
 
                     cout << "Enter Passport Number: ";
-                    cin >> application->passport_number;
-
-                    if (cin.fail()) {
-                        cin.clear();
-                        cin.ignore(1000, '\n');
-                        cout << "\x1B[2J\x1B[H";
-                        return false;
-                    }
+                    cin >> application->passport;
 
 
                     cout << "\x1B[2J\x1B[H";
@@ -142,7 +136,7 @@ class System {
     void update_application(Application* old_application, Application* updated_application) {
 
         old_application->destination = updated_application->destination;
-        old_application->passport_number = updated_application->passport_number;
+        old_application->passport = updated_application->passport;
         old_application->status = updated_application->status;
         old_application->visa_type = updated_application->visa_type;
 
@@ -154,18 +148,37 @@ class System {
 
 
 //Array search function
-Application* array_search(Application* array, int item_count, int search) {
+Application* array_search(Application* array, int item_count, int id) {
     for (int i = 0; i < item_count; i++) {
-        if (array[i].id == search)
+        if (array[i].id == id)
             return &array[i];
     }
     return nullptr;
 }
 
+
+//delete function
+
+bool array_delete(Application* array, int& item_count, int id) {
+    for (int i = 0; i < item_count; i++) {
+        if (array[i].id == id){
+            for (int j = i; j < item_count - 1; j++) {
+                array[j] = array[j + 1];
+            }
+
+         item_count--;
+         return true;
+        }
+            
+    }
+
+    return false;
+}
+
 int main() {
 
     // Array to store Applications
-    Application applications_store[100];
+    Application applications_store[ARR_MAX_SIZE];
     int item_count = 0;
 
     // Stack of Applications status
@@ -224,21 +237,21 @@ int main() {
 
             }
             else if (console_num == "2") {
-                int passport_search;
-                cout << "\nWrite passport of applicant: ";
+                int applicant_id;
+                cout << "\nWrite ID of Applicant: ";
 
-                    cin >> passport_search;
+                    cin >> applicant_id;
                     if (cin.fail()) {
                         throw "\nWrong Input. please try again.";
                     }
                     cout << "\x1B[2J\x1B[H";
-                    cout << "\n Here are Current User Details:\n\n";
+                    cout << "\n Here are Current Applicant Details:\n\n";
 
-                    if (!applicants_linkedlist.search(passport_search)) {
-                        throw "\nUser Not Found\n";
+                    if (!applicants_linkedlist.search(applicant_id)) {
+                        throw "\nApplicant Not Found\n";
                     }
 
-                    Applicant* old_applicant = applicants_linkedlist.GetItem(passport_search);
+                    Applicant* old_applicant = applicants_linkedlist.GetItem(applicant_id);
                     Applicant updated_applicant;
                     if (system.create_applicant(&updated_applicant)){
                     system.update_applicant(old_applicant, &updated_applicant);
@@ -253,16 +266,16 @@ int main() {
 
             }
             else if (console_num == "3") {
-                int passport_search;
+                int applicant_id;
                 int delete_option;
 
-                cout << "\nWrite passport of applicant: ";
+                cout << "\nWrite ID of Applicant: ";
 
-                    cin >> passport_search;
-                    bool search_result = applicants_linkedlist.search(passport_search);
+                    cin >> applicant_id;
+                    bool search_result = applicants_linkedlist.search(applicant_id);
 
                     if (!search_result) {
-                        throw "\nUser Not Found\n";
+                        throw "\nApplicant Not Found\n";
                     }
 
                     cout << "\nAre you sure you want to Delete?\n";
@@ -270,7 +283,7 @@ int main() {
                     cout << "Press Any key to cancel\n";
                     cin >> delete_option;
                     if (delete_option == 1) {
-                        Applicant* applicant = applicants_linkedlist.GetItem(passport_search);
+                        Applicant* applicant = applicants_linkedlist.GetItem(applicant_id);
                         applicants_linkedlist.deleteValue(*applicant);
                         cout << "\n\nDeleted Successfully!\n";
                     }
@@ -290,16 +303,18 @@ int main() {
                 applicants_linkedlist.display();
             }
             else if (console_num == "5") {
-                int passport_search;
+                int applicant_id;
                 cout << "\nWrite passport of applicant: ";
 
-                    cin >> passport_search;
+                    cin >> applicant_id;
                     if (cin.fail()) {
                         throw "\nWrong Input. please try again.";
                     }
                     cout << "\x1B[2J\x1B[H";
-                    cout << "\n User Found. Here are Details:\n\n";
-                    applicants_linkedlist.search(passport_search);
+                    cout << "\n Applicant Found. Here are Details:\n\n";
+                    cout << "====================================\n";
+                    applicants_linkedlist.search(applicant_id);
+                    cout << "====================================\n";
                     cout << "\n\n";
                 
             }
@@ -329,10 +344,10 @@ int main() {
 
                     Node* root = applications_binarytree.Construct(applications_store, item_count);
 
-                    cout << "\n<< User Details >>";
+                    cout << "\n<< Application Details >>";
 
                     if (!applications_binarytree.InOrderBST(root, application_id)) {
-                        throw "\nUser Not Found\n";
+                        throw "\nApplication Not Found\n";
                     }
 
                     Application* old_application = array_search(applications_store,item_count,application_id);
@@ -355,6 +370,57 @@ int main() {
 
 
             }
+            else if (console_num == "8") {
+
+                int application_id;
+                int delete_option;
+                cout << "\nWrite ID of Application: ";
+
+                cin >> application_id;  //input for search
+                if (cin.fail()) {
+                    throw "\nNo letters allowed. please try again.";  //error check
+                }
+
+
+                Node* root = applications_binarytree.Construct(applications_store, item_count);
+
+                cout << "\n<< Application Details >>";
+
+                if (!applications_binarytree.InOrderBST(root, application_id)) {
+                    throw "\nApplication Not Found\n";
+                }
+
+
+                cout << "\nAre you sure you want to Delete?\n";
+                cout << "Press [1] to Delete\n";
+                cout << "Press Any key to cancel\n";
+                cin >> delete_option;
+
+                if (delete_option == 1) {
+
+                    //change status to deleted & pushed to stack
+                    Application* fetched_app = application_queue.GetItem(application_id);
+                    system.status_change(fetched_app, "Deleted");
+                    application_stack.push(*fetched_app);
+
+                    application_queue.DeleteItem(application_id);
+
+                    array_delete(applications_store, item_count, application_id);
+
+                    cout << "\n\nDeleted Successfully!\n";
+                }
+                else {
+                    throw "\nDeletion Cancelled\n";
+                }
+
+
+                if (cin.fail()) {
+                    throw "\nWrong Input. please try again.";
+                }
+
+                cout << "\n\n";
+
+            }
             else if (console_num == "9") {
 
                 cout << "\x1B[2J\x1B[H";
@@ -368,17 +434,14 @@ int main() {
 
                     cin >> application_id;  //input for search
 
-                    Application* fetched_app = application_queue.GetItem(application_id);
 
+                    Application* fetched_app = array_search(applications_store, item_count, application_id);
+
+                    Node* root = applications_binarytree.Construct(applications_store, item_count);
                     cout << "\x1B[2J\x1B[H";
-                    cout << "\nApplication Found!\n";
-                    cout << "====================================\n";
-                    cout << " > App ID: " << fetched_app->id << endl;
-                    cout << " > Passport: " << fetched_app->passport_number << endl;
-                    cout << " > Destination: " << fetched_app->destination << endl;
-                    cout << " > Visa Type: " << fetched_app->visa_type << endl;
-                    cout << " > Status: " << fetched_app->status << endl;
-                    cout << "====================================\n";
+                    if (!applications_binarytree.InOrderBST(root, application_id)) {
+                        throw "\nApplication Not Found\n";
+                    }
 
                     cout << "\n Choose New Application Status:\n";
                     cout << "\n [0] Denied\n";
@@ -387,11 +450,19 @@ int main() {
                     int new_status;
                     cin >> new_status;
 
-                    if (new_status == 1) {
-                        system.status_change(fetched_app, "Denied");
+                    if (new_status == 0) {
+
+                        system.status_change(fetched_app, "Denied"); //update array
+                        
+                        Application* fetched_app = application_queue.GetItem(application_id);
+                        system.status_change(fetched_app, "Denied"); //update queue
+
                         cout << "\n Status Changed to Denied!\n";
                     }
-                    else if (new_status == 0) {
+                    else if (new_status == 1) {
+                        system.status_change(fetched_app, "Accepted");
+
+                        Application* fetched_app = application_queue.GetItem(application_id);
                         system.status_change(fetched_app, "Accepted");
                         cout << "\n Status Changed to Accepted!\n";
                     }
@@ -413,8 +484,9 @@ int main() {
 
             else if (console_num == "11") {
                 cout << "\x1B[2J\x1B[H";
-
+                cout << "\n====================================\n";
                 application_stack.display();
+                cout << "\n====================================\n";
             }
             else if (console_num == "12") {
 

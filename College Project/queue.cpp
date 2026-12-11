@@ -2,13 +2,13 @@
 #include "main.h"
 using namespace std;
 
-const int QSIZE = 5;
+
 
 
 
 
 class Queue{
-Application visaQueue[QSIZE];
+Application visaQueue[ARR_MAX_SIZE];
 int qFront = -1;
 int qRear = -1;
 
@@ -22,7 +22,7 @@ bool isQueueEmpty() {
 }
 
 bool isQueueFull() {
-    if (qRear == QSIZE - 1)
+    if (qRear == ARR_MAX_SIZE - 1)
         return true;
     else
         return false;
@@ -93,7 +93,7 @@ void displayQueue() {
     for (int i = qFront; i <= qRear; i++) {
         cout << "==============>> "<<i<<" <<=================\n";
         cout << " > App ID: " << visaQueue[i].id << endl;
-        cout << " > Passport: " << visaQueue[i].passport_number << endl;
+        cout << " > Passport: " << visaQueue[i].passport << endl;
         cout << " > Destination: " << visaQueue[i].destination << endl;
         cout << " > Visa Type: " << visaQueue[i].visa_type << endl;
         cout << " > Status: " << visaQueue[i].status << endl;
@@ -125,6 +125,18 @@ bool isInQueue(int id) {
     }
     return false;
 }
+
+
+void DeleteItem(int id) {
+    for (int i = qFront; i <= qRear; i++) {
+        Application app = dequeueApp();
+        if (visaQueue[i].id != id) {
+            enqueueApp(app);
+        }
+    }
+}
+
+
 };
 
 

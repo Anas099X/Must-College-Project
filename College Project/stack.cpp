@@ -3,13 +3,13 @@
 using namespace std;
 
 
-const int MAX_SIZE = 100;
+
 
 
 class Stack{
 
     int top = -1;
-    Application stack[MAX_SIZE];
+    Application stack[ARR_MAX_SIZE];
 
 
 
@@ -54,7 +54,7 @@ bool isEmpty(){
 
 //isFull
 bool isFull(){
-    return ( top == MAX_SIZE-1);
+    return ( top == ARR_MAX_SIZE -1);
 }
 
 //size function
@@ -70,10 +70,9 @@ void display(){
     else {
         cout << "Recent Application Status Changes: " << endl;
         for (int i = top; i >= 0; i--){
-            cout << "\n====================================\n";
             cout << " Application ID: " << stack[i].id << endl;
             cout << "Status: " << stack[i].status << endl;
-            cout << "\n====================================\n";
+            cout << "\n";
         }
 
     }

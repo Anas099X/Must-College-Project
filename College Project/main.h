@@ -3,7 +3,8 @@
 using namespace std;
 
 struct Applicant {
-    int passport_number;
+    int id;
+    string passport;
     string name;
     int age;
     string nationality;
@@ -11,8 +12,10 @@ struct Applicant {
 
 struct Application {
     int id;
-    int passport_number;
+    string passport;
     string destination;
     string visa_type;
     string status = "under review";
 };
+
+const int ARR_MAX_SIZE = 100;
