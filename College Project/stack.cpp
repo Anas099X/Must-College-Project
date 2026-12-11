@@ -65,12 +65,15 @@ int size(){
 //display fun
 void display(){
     if(isEmpty()){
-        cout << " Stack is empty " << endl;
+        cout << " \nNo Recent Changes been made. \n" << endl;
     }
     else {
-        cout << "Stack elements (top to bottom):" << endl;
+        cout << "Recent Application Status Changes: " << endl;
         for (int i = top; i >= 0; i--){
-            cout << stack[i].id << endl;
+            cout << "\n====================================\n";
+            cout << " Application ID: " << stack[i].id << endl;
+            cout << "Status: " << stack[i].status << endl;
+            cout << "\n====================================\n";
         }
 
     }

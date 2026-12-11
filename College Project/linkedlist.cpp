@@ -16,16 +16,29 @@ public:
     }
 
     void insertAtBegining(Applicant value) {
+
+        if (GetItem(value.passport_number)) {
+            cout << "\n User with same passport already exists! \n";
+        } 
+        else{
         ListNode* newNode = new ListNode;
         newNode->data= value;
         newNode->next = head;
         head = newNode;
+        cout << "\nCreated Successfully!\n\n";
+        }
+        
     }
 
     void insertAtEnd(Applicant value) {
         ListNode* newNode = new ListNode;
         newNode->data = value;
         newNode->next = NULL;
+
+        if (GetItem(value.passport_number) == nullptr) {
+            cout << "\n User with same passport already exists! \n";
+            return;
+        }
 
         if (head == NULL) {
             head = newNode;
@@ -37,6 +50,7 @@ public:
             temp = temp->next;
         }
         temp->next = newNode;
+        cout << "\nCreated Successfully!\n\n";
     }
 
     void deleteValue(Applicant value) {
@@ -70,9 +84,7 @@ public:
     bool search(int value) {
         ListNode* temp = head;
         while (temp != NULL) {
-            cout << temp->data.passport_number;
             if (temp->data.passport_number == value) {
-                cout << "\n User Found. Here are Details:\n\n";
                 cout << "> Name: " << temp->data.name << endl;
                 cout << "> Passport: " << temp->data.passport_number << endl;
                 cout << "> Nationality: " << temp->data.nationality << endl;
@@ -81,8 +93,19 @@ public:
             }
             temp = temp->next;
         }
-        cout << "\n User Not Found.\n";
+        cout << "\nUser Not Found\n";
         return false;
+    }
+
+    Applicant* GetItem(int value) {
+        ListNode* temp = head;
+        while (temp != NULL) {
+            if (temp->data.passport_number == value) {
+                return &temp->data;
+            }
+            temp = temp->next;
+        }
+        return nullptr;
     }
 
     void display() {

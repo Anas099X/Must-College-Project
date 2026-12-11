@@ -91,7 +91,7 @@ void displayQueue() {
 
     cout << "\n Here are all Avaliable Applications: \n\n";
     for (int i = qFront; i <= qRear; i++) {
-        cout << "====================================\n";
+        cout << "==============>> "<<i<<" <<=================\n";
         cout << " > App ID: " << visaQueue[i].id << endl;
         cout << " > Passport: " << visaQueue[i].passport_number << endl;
         cout << " > Destination: " << visaQueue[i].destination << endl;
@@ -99,6 +99,21 @@ void displayQueue() {
         cout << " > Status: " << visaQueue[i].status << endl;
         cout << "====================================\n";
     }
+}
+
+
+Application* GetItem(int id) {
+    if (isQueueEmpty()){
+    cout << "\nQueue is Empty!\n";
+    return nullptr;
+    }
+    for (int i = qFront; i <= qRear; i++) {
+        if (visaQueue[i].id == id) {
+            return &visaQueue[i];
+        }
+    }
+    cout << "\nApplication Not Found\n";
+    return  nullptr;
 }
 
 bool isInQueue(int id) {

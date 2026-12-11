@@ -88,8 +88,22 @@ public:
 			return true;
 		}
 
-		InOrderTraversal(root->left);
-		InOrderTraversal(root->right);
+		InOrderBST(root->left, search);
+		InOrderBST(root->right, search);
+	}
+
+	 Application* GetItem(Node* root, int search) {
+
+		if (root == nullptr) return nullptr;
+
+		if (root->data.id == search) {
+
+			return &root->data;
+
+		}
+
+		InOrderBST(root->left, search);
+		InOrderBST(root->right, search);
 	}
 
 
