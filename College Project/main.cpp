@@ -220,7 +220,7 @@ int main() {
             << "[10] Change Application Status\n"
             << "[11] Applications Status Changes\n"
             << "[12] Applications lookup\n\n"
-            << "Write Input to continue [1 - 10]: ";
+            << "Write Input to continue [1 - 12]: ";
 
 
 
