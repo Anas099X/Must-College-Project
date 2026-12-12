@@ -45,7 +45,7 @@ public:
 		}
 
 
-		if (data.id <= root->data.id) {
+		if (data.id < root->data.id) {
 
 			root->left = Sort(root->left, data);
 		}
@@ -76,7 +76,6 @@ public:
 
 
 	bool InOrderBST(Node* root, int search) {
-
 		if (root == nullptr) return false;
 
 		if (root->data.id == search) {
@@ -89,8 +88,13 @@ public:
 			return true;
 		}
 
-		InOrderBST(root->left, search);
-		InOrderBST(root->right, search);
+		if(search < root->data.id){
+
+		  InOrderBST(root->left, search);
+		}
+		else {
+			InOrderBST(root->right, search);
+		}
 	}
 
 	 Application* GetItem(Node* root, int search) {
@@ -103,8 +107,13 @@ public:
 
 		}
 
-		InOrderBST(root->left, search);
-		InOrderBST(root->right, search);
+		if (search < root->data.id) {
+
+			InOrderBST(root->left, search);
+		}
+		else {
+			InOrderBST(root->right, search);
+		}
 	}
 
 

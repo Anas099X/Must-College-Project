@@ -118,7 +118,7 @@ public:
             cout << "> Name: " << temp->data.name << endl;
             cout << "> Passport: " << temp->data.passport << endl;
             cout << "> Nationality: " << temp->data.nationality << endl;
-            cout << " > Age: " << temp->data.age << endl;
+            cout << "> Age: " << temp->data.age << endl;
             cout << "====================================\n";
             cout << "\n";
             temp = temp->next;

@@ -37,7 +37,6 @@ void enqueueApp(Application app) {
         qFront = 0;
     qRear++;
     visaQueue[qRear] = app;
-    cout << "Application " << app.id << " added to review queue" << endl;
 }
 
 Application dequeueApp() {
@@ -91,7 +90,7 @@ void displayQueue() {
 
     cout << "\n Here are all Avaliable Applications: \n\n";
     for (int i = qFront; i <= qRear; i++) {
-        cout << "==============>> "<<i<<" <<=================\n";
+        cout << "==============>> "<<i + 1<<" <<=================\n";
         cout << " > App ID: " << visaQueue[i].id << endl;
         cout << " > Applicant ID: " << visaQueue[i].applicant_id << endl;
         cout << " > Destination: " << visaQueue[i].destination << endl;
@@ -127,13 +126,28 @@ bool isInQueue(int id) {
 }
 
 
-void DeleteItem(int id) {
+bool DeleteItem(int id) {
+    if (isQueueEmpty()) return false;
+
+    int pos = -1;
     for (int i = qFront; i <= qRear; i++) {
-        Application app = dequeueApp();
-        if (visaQueue[i].id != id) {
-            enqueueApp(app);
+        if (visaQueue[i].id == id) {
+            pos = i;
+            break;
         }
     }
+    if (pos == -1) return false;           
+
+    for (int i = pos; i < qRear; i++) {
+        visaQueue[i] = visaQueue[i + 1];   
+    }
+    qRear--;
+
+    if (qRear < qFront) {               
+        qFront = -1;
+        qRear = -1;
+    }
+    return true;
 }
 
 

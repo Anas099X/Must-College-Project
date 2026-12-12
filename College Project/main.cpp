@@ -112,7 +112,7 @@ class System {
         if (UI) {
             while (true) {
                 try {
-                    cout << "Write any letter to return to Main Menu" << endl;
+                    cout << "Write  to return to Main Menu" << endl;
 
                     cout << "Enter Applicant ID: ";
                     cin >> application->applicant_id;
@@ -145,6 +145,7 @@ class System {
                     cin.ignore(1000, '\n'); //clears input
                     cout << "\x1B[2J\x1B[H";
                     cout << "\nError: " << error << endl;
+                    return false;
                 }
             }
         }
@@ -324,14 +325,18 @@ int main() {
 
             else if (console_num == "6") {
                 Application new_application;
-                system.create_application(&new_application);
 
-                //store in local array
-                applications_store[app_count] = new_application;
-                app_count++;
 
-                //add to queue for reviews
-                application_queue.enqueueApp(new_application);
+                if (system.create_application(&new_application)) {
+
+                    //store in local array
+                    applications_store[app_count] = new_application;
+                    app_count++;
+
+                    //add to queue for reviews
+                    application_queue.enqueueApp(new_application);
+                    cout << "Application " << new_application.id << " added to review queue" << endl;
+                }
 
             }
             else if (console_num == "7") {
@@ -402,14 +407,18 @@ int main() {
 
                     //change status to deleted & pushed to stack
                     Application* fetched_app = application_queue.GetItem(application_id);
+                    if (fetched_app == nullptr) {
+                        throw "\nApplication is not in the review queue\n";
+                    }
                     system.status_change(fetched_app, "Deleted");
+
                     application_stack.push(*fetched_app);
 
                     application_queue.DeleteItem(application_id);
 
                     array_delete(applications_store, application_id);
 
-                    cout << "\n\nDeleted Successfully!\n";
+                    cout << "\nDeleted Successfully!\n";
                 }
                 else {
                     throw "\nDeletion Cancelled\n";
@@ -420,7 +429,6 @@ int main() {
                     throw "\nWrong Input. please try again.";
                 }
 
-                cout << "\n\n";
 
             }
             else if (console_num == "9") {
