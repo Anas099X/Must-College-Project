@@ -312,14 +312,14 @@ int main() {
             }
             else if (console_num == "5") {
                 int applicant_id;
-                cout << "\nWrite passport of applicant: ";
+                cout << "\nWrite ID of Applicant: ";
 
                     cin >> applicant_id;
                     if (cin.fail()) {
                         throw "\nWrong Input. please try again.";
                     }
                     cout << "\x1B[2J\x1B[H";
-                    cout << "\n Applicant Found. Here are Details:\n\n";
+                    cout << "\n<< Applicant Search Results >>\n\n";
                     cout << "====================================\n";
                     applicants_linkedlist.search(applicant_id);
                     cout << "====================================\n";
@@ -515,7 +515,7 @@ int main() {
 
                     Node* root = applications_binarytree.Construct(applications_store, app_count);
 
-                    cout << "\n<< search results >>";
+                    cout << "\n<< Application Search Results >>";
                     cout << "\n====================================\n";
                     applications_binarytree.InOrderBST(root, application_id); //final search result from BST
                     cout << "\n====================================\n";
