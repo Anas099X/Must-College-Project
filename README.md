@@ -1,4 +1,4 @@
-# Travel Visa Application Tracker
+# Travel Visa Application Tracker for MUST University Project
 
 CS212 – Data Structures final project (Project 135). A C++ console program that manages visa applicants and their applications using a linked list, queue, stack and binary search tree.
 
