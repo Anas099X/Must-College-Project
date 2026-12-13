@@ -48,10 +48,15 @@ class System {
             while (true){
             try {
 
-                cout << "\nWrite any letter to return to Main Menu"<<endl;
+                cout << "\nWrite 0 to return to Main Menu"<<endl;
 
                 cout << "Enter Passport Number: ";
                 cin >> applicant->passport;
+
+                if (applicant->passport == "0") {
+                    cout << "\x1B[2J\x1B[H";
+                    return false;
+                }
 
                 if (applicants_linkedlist.PassportCheck(applicant->passport)) {
                     throw "<< Passport already used! try another one >>";
@@ -85,7 +90,7 @@ class System {
             }
             catch (const char* error) {
                 cin.clear(); //resets input
-                cin.ignore(1000, '\n'); //clears input
+                cin.ignore(1000, '\n'); // cout << "\x1B[2J\x1B[H";clears input
                 cout << "\x1B[2J\x1B[H";
                 cout << "\nError: " << error << endl;
             }
