@@ -51,7 +51,12 @@ class System {
                 cout << "\nWrite any letter to return to Main Menu"<<endl;
 
                 cout << "Enter Passport Number: ";
-                cin >> applicant->passport;  
+                cin >> applicant->passport;
+
+                if (applicants_linkedlist.PassportCheck(applicant->passport)) {
+                    throw "<< Passport already used! try another one >>";
+                }
+
 
 
                 cout << "\x1B[2J\x1B[H";

@@ -109,6 +109,17 @@ public:
         return nullptr;
     }
 
+    bool PassportCheck(string passport) {
+        ListNode* temp = head;
+        while (temp != NULL) {
+            if (temp->data.passport == passport) {
+                return true;
+            }
+            temp = temp->next;
+        }
+        return false;
+    }
+
     void display() {
         ListNode* temp = head;
         cout << "\n Here are all Applicants Records: \n\n";
