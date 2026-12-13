@@ -522,7 +522,9 @@ int main() {
 
                     cout << "\n<< Application Search Results >>";
                     cout << "\n====================================\n";
-                    applications_binarytree.InOrderBST(root, application_id); //final search result from BST
+                    if (!applications_binarytree.InOrderBST(root, application_id)) {
+                        cout << "Application Not Found";
+                    }
                     cout << "\n====================================\n";
 
 
