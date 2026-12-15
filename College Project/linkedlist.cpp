@@ -58,7 +58,7 @@ public:
             cout << "List is empty" << endl;
             return;
         }
-
+        
         if (head->data.passport == value.passport) {
             ListNode* toDelete = head;
             head = head->next;
@@ -134,6 +134,40 @@ public:
             cout << "\n";
             temp = temp->next;
         }
+    }
+
+
+    void displayBubbleSorted() {
+        int n = size();
+        if (n == 0) {
+            cout << "\nNo applicants\n";
+            return;
+        }
+
+        Applicant* temp = new Applicant[n];
+        ListNode* node = head;
+        for (int i = 0; i < n; i++) {
+            temp[i] = node->data;
+            node = node->next;
+        }
+
+        for (int i = 0; i < n - 1; i++)
+            for (int j = 0; j < n - 1 - i; j++)
+                if (temp[j].id > temp[j + 1].id)
+                    swap(temp[j], temp[j + 1]);
+
+        cout << "\n Applicants sorted by ID: \n\n";
+        for (int i = 0; i < n; i++) {
+            cout << "====================================\n";
+            cout << "> ID: " << temp[i].id << endl;
+            cout << "> Name: " << temp[i].name << endl;
+            cout << "> Passport: " << temp[i].passport << endl;
+            cout << "> Nationality: " << temp[i].nationality << endl;
+            cout << "> Age: " << temp[i].age << endl;
+            cout << "====================================\n\n";
+        }
+
+        delete[] temp; 
     }
 
     int size() {

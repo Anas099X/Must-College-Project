@@ -9,7 +9,7 @@ using namespace std;
 class Stack{
 
     int top = -1;
-    Application stack[ARR_MAX_SIZE];
+    Application stack[APPLICATION_MAX_SIZE];
 
 
 
@@ -54,7 +54,7 @@ bool isEmpty(){
 
 //isFull
 bool isFull(){
-    return ( top == ARR_MAX_SIZE -1);
+    return ( top == APPLICATION_MAX_SIZE -1);
 }
 
 //size function

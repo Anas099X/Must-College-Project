@@ -8,7 +8,7 @@ using namespace std;
 
 
 class Queue{
-Application visaQueue[ARR_MAX_SIZE];
+Application visaQueue[APPLICATION_MAX_SIZE];
 int qFront = -1;
 int qRear = -1;
 
@@ -22,7 +22,7 @@ bool isQueueEmpty() {
 }
 
 bool isQueueFull() {
-    if (qRear == ARR_MAX_SIZE - 1)
+    if (qRear == APPLICATION_MAX_SIZE - 1)
         return true;
     else
         return false;

@@ -9,7 +9,7 @@ using namespace std;
 
 
 // Array to store Applications
-Application applications_store[ARR_MAX_SIZE];
+Application applications_store[APPLICATION_MAX_SIZE];
 int app_count = 0;
 
 // Stack of Applications status
@@ -221,17 +221,18 @@ int main() {
             << "[2] Update Applicant\n"
             << "[3] Delete Applicant\n"
             << "[4] Applicant Records\n"
-            << "[5] Applicant Lookup\n\n"
+            << "[5] Applicant Records Sort by ID\n"
+            << "[6] Applicant Lookup\n\n"
 
             << " << Applications >>\n\n"
-            << "[6] Create Application\n"
-            << "[7] Update Application\n"
-            << "[8] Delete Application\n"
-            << "[9] Application Records\n"
-            << "[10] Change Application Status\n"
-            << "[11] Applications Status Changes\n"
-            << "[12] Applications lookup\n\n"
-            << "Write Input to continue [1 - 12]: ";
+            << "[7] Create Application\n"
+            << "[8] Update Application\n"
+            << "[9] Delete Application\n"
+            << "[10] Application Records\n"
+            << "[11] Change Application Status\n"
+            << "[12] Applications Status Changes\n"
+            << "[13] Applications lookup\n\n"
+            << "Write Input to continue [1 - 13]: ";
 
 
 
@@ -316,6 +317,10 @@ int main() {
                 applicants_linkedlist.display();
             }
             else if (console_num == "5") {
+                cout << "\x1B[2J\x1B[H";
+                applicants_linkedlist.displayBubbleSorted();
+            }
+            else if (console_num == "6") {
                 int applicant_id;
                 cout << "\nWrite ID of Applicant: ";
 
@@ -333,7 +338,7 @@ int main() {
             }
 
 
-            else if (console_num == "6") {
+            else if (console_num == "7") {
                 Application new_application;
 
 
@@ -349,7 +354,7 @@ int main() {
                 }
 
             }
-            else if (console_num == "7") {
+            else if (console_num == "8") {
 
                 int application_id;
                 cout << "\nWrite ID of Application: ";
@@ -387,7 +392,7 @@ int main() {
 
 
             }
-            else if (console_num == "8") {
+            else if (console_num == "9") {
 
                 int application_id;
                 int delete_option;
@@ -441,13 +446,13 @@ int main() {
 
 
             }
-            else if (console_num == "9") {
+            else if (console_num == "10") {
 
                 cout << "\x1B[2J\x1B[H";
                 application_queue.displayQueue();
 
             }
-            else if (console_num == "10") {
+            else if (console_num == "11") {
 
                 int application_id;
                 cout << "\nWrite ID of Application: ";
@@ -502,13 +507,13 @@ int main() {
 
             }
 
-            else if (console_num == "11") {
+            else if (console_num == "12") {
                 cout << "\x1B[2J\x1B[H";
                 cout << "\n====================================\n";
                 application_stack.display();
                 cout << "\n====================================\n";
             }
-            else if (console_num == "12") {
+            else if (console_num == "13") {
 
                 int application_id;
                 cout << "\nWrite ID of Application: ";

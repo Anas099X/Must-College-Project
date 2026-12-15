@@ -18,6 +18,7 @@ struct Application {
     string status = "under review";
 };
 
-const int ARR_MAX_SIZE = 100;
+const int APPLICATION_MAX_SIZE = 100;
+
 
 
